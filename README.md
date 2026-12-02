@@ -29,26 +29,51 @@ Customer churn occurs when customers discontinue a service. Identifying customer
 
 ## Application screenshots
 
-<!-- Uncomment the following image references after adding the corresponding PNG files to screenshots/. -->
-<!--
-### Dashboard
-![Dashboard](screenshots/01_dashboard.png)
-### Customer input
-![Customer input](screenshots/02_customer_input.png)
-### Churn prediction
-![Churn prediction](screenshots/03_churn_prediction.png)
-### SHAP explanations
-![SHAP explanations](screenshots/04_shap_explanation.png)
-### AI recommendations
-![AI recommendations](screenshots/05_ai_recommendations.png)
-### Prediction analytics
-![Analytics](screenshots/06_prediction_analytics.png)
-### Bulk prediction
-![Bulk prediction](screenshots/08_bulk_prediction.png)
-### Automated testing
-![Testing](screenshots/17_api_testing.png)
--->
-Dashboard and technical screenshots will be added to the `screenshots/` directory.
+Screenshots from the locally running application using sample customer data.
+
+### 1. Main dashboard
+
+![Customer retention intelligence dashboard](screenshots/01_dashboard.png)
+
+### 2. Customer input
+
+Enter 19 features manually or load one of five editable sample profiles.
+
+![Customer input form](screenshots/02_customer_input.png)
+
+### 3. Churn prediction and SHAP explainability
+
+This example produces a 2.84% estimated churn probability and a low-risk classification. The SHAP chart shows contributions to model log-odds, not causal effects or percentage-point changes. Encoded categorical indicators may be present or absent.
+
+![Customer risk analysis](screenshots/03_churn_prediction.png)
+
+<details>
+<summary>View detailed SHAP analysis</summary>
+
+![Detailed SHAP contributions](screenshots/04_shap_explanation.png)
+
+</details>
+
+### 4. Prediction analytics and history
+
+The example shows three saved prediction records retrieved from MySQL via FastAPI. These records are not necessarily unique customers.
+
+![Prediction analytics](screenshots/05_prediction_analytics.png)
+
+### 5. Bulk CSV prediction
+
+A demonstration with 100 sample customers returned an average estimated churn probability of 20.83%, with 6 high-risk, 19 medium-risk and 75 low-risk predictions. These are batch outputs, not model evaluation metrics. Bulk results are not persisted to MySQL.
+
+![Bulk prediction summary](screenshots/07_bulk_summary.png)
+
+<details>
+<summary>View CSV upload and filterable prediction results</summary>
+
+![CSV upload and preview](screenshots/06_bulk_upload.png)
+
+![Filterable bulk results and download](screenshots/08_bulk_results.png)
+
+</details>
 
 ## System architecture
 
@@ -173,7 +198,7 @@ customer-churn-intelligence/
 ├── main.py                    # FastAPI backend
 ├── db_connection.py           # MySQL connection
 ├── import_data.py             # Historical dataset import
-├── train_model_validation.py  # Final training pipeline
+├── trained_model.py  # Final training pipeline
 ├── predict.py                 # Local prediction example
 ├── genai.py                   # Retention recommendations
 ├── history.py                 # Prediction persistence
@@ -248,7 +273,7 @@ CREATE TABLE IF NOT EXISTS prediction_history (
 If the trusted, compatible `models/churn_model.pkl` is already available, retraining is optional. Otherwise run:
 
 ```powershell
-python train_model_validation.py
+python trained_model.py
 ```
 
 Close the SHAP plot windows when prompted so the script can finish and save the model. Only load trusted Joblib artifacts.
@@ -311,6 +336,7 @@ The test suite covers prediction responses, input validation, risk boundaries, b
 - Predicted probabilities have not been independently calibrated, and fairness across demographic groups has not been established.
 - Bulk predictions are preview-only. History analytics summarize retrieved saved records, not necessarily all database records or unique customers.
 - Public deployment, authentication, authorization, rate limiting and production privacy safeguards remain future work. Do not expose real customer records through the current public-facing API.
+- Generated retention recommendations can misinterpret encoded features and SHAP log-odds; outputs require human review and must not be treated as causal or quantified intervention effects.
 - Cloud hosting of MySQL and GenAI, independent model monitoring and retention campaign evaluation are planned enhancements.
 
 ## Author
